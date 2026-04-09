@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenViking - AI Agent 上下文数据库</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏导航 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🔥</span>
+                <span class="logo-text">OpenViking</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="explorer">
+                    <span class="nav-icon">📁</span>
+                    <span class="nav-text">File Explorer</span>
+                </a>
+                <a href="#" class="nav-item" data-section="layers">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">Context Layers</span>
+                </a>
+                <a href="#" class="nav-item" data-section="retrieval">
+                    <span class="nav-icon">🔍</span>
+                    <span class="nav-text">Recursive Retrieval</span>
+                </a>
+                <a href="#" class="nav-item" data-section="session">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Session Management</span>
+                </a>
+                <a href="#" class="nav-item" data-section="search">
+                    <span class="nav-icon">🔎</span>
+                    <span class="nav-text">Search</span>
+                </a>
+                <a href="#" class="nav-item" data-section="performance">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-text">Performance</span>
+                </a>
+                <a href="#" class="nav-item" data-section="trace">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-text">Retrieval Trace</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="version">v1.0.0</div>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connected</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">上下文数据库概览</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon resources">📦</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="resource-count">2,847</div>
+                            <div class="stat-label">Resources</div>
+                        </div>
+                        <div class="stat-trend up">+12.5%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon memories">🧠</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="memory-count">1,234</div>
+                            <div class="stat-label">Memories</div>
+                        </div>
+                        <div class="stat-trend up">+8.3%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon skills">⚡</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="skill-count">156</div>
+                            <div class="stat-label">Skills</div>
+                        </div>
+                        <div class="stat-trend stable">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon storage">💾</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="storage-used">2.4 GB</div>
+                            <div class="stat-label">Storage Used</div>
+                        </div>
+                        <div class="stat-trend down">-3.2%</div>
+                    </div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="card activity-card">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <span class="activity-icon">📝</span>
+                                <span class="activity-text">Memory compressed: session_2024_04_09</span>
+                                <span class="activity-time">2 min ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">🔍</span>
+                                <span class="activity-text">Retrieval completed: 23 results found</span>
+                                <span class="activity-time">5 min ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">📦</span>
+                                <span class="activity-text">Resource added: api_documentation.pdf</span>
+                                <span class="activity-time">12 min ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">⚡</span>
+                                <span class="activity-text">Skill loaded: code-analyzer v2.1</span>
+                                <span class="activity-time">18 min ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">🔄</span>
+                                <span class="activity-text">Context migrated: L0 → L1</span>
+                                <span class="activity-time">25 min ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card protocol-card">
+                        <h3>viking:// Protocol</h3>
+                        <div class="protocol-examples">
+                            <div class="protocol-item">
+                                <code>viking://resources/docs/api</code>
+                                <span class="protocol-desc">Access resource</span>
+                            </div>
+                            <div class="protocol-item">
+                                <code>viking://user/preferences</code>
+                                <span class="protocol-desc">User context</span>
+                            </div>
+                            <div class="protocol-item">
+                                <code>viking://agent/skills/python</code>
+                                <span class="protocol-desc">Agent skill</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- File Explorer Section -->
+            <section id="explorer" class="content-section">
+                <div class="section-header">
+                    <h1>File Explorer</h1>
+                    <p class="subtitle">viking:// 虚拟文件系统</p>
+                </div>
+                <div class="explorer-container">
+                    <div class="explorer-toolbar">
+                        <input type="text" class="path-input" value="viking:///" readonly>
+                        <button class="btn-icon" title="Refresh">🔄</button>
+                        <button class="btn-icon" title="New Folder">📁</button>
+                    </div>
+                    <div class="explorer-content">
+                        <div class="tree-view" id="file-tree">
+                            <div class="tree-node expanded" data-path="viking://">
+                                <div class="node-content root">
+                                    <span class="node-icon">🏠</span>
+                                    <span class="node-name">viking://</span>
+                                </div>
+                                <div class="tree-children">
+                                    <div class="tree-node" data-path="viking://resources">
+                                        <div class="node-content folder">
+                                            <span class="expand-icon">▶</span>
+                                            <span class="node-icon">📦</span>
+                                            <span class="node-name">resources</span>
+                                            <span class="node-meta">847 items</span>
+                                        </div>
+                                        <div class="tree-children">
+                                            <div class="tree-node" data-path="viking://resources/docs">
+                                                <div class="node-content folder">
+                                                    <span class="expand-icon">▶</span>
+                                                    <span class="node-icon">📄</span>
+                                                    <span class="node-name">docs</span>
+                                                    <span class="node-meta">234 items</span>
+                                                </div>
+                                            </div>
+                                            <div class="tree-node" data-path="viking://resources/code">
+                                                <div class="node-content folder">
+                                                    <span class="expand-icon">▶</span>
+                                                    <span class="node-icon">💻</span>
+                                                    <span class="node-name">code</span>
+                                                    <span class="node-meta">412 items</span>
+                                                </div>
+                                            </div>
+                                            <div class="tree-node" data-path="viking://resources/data">
+                                                <div class="node-content folder">
+                                                    <span class="expand-icon">▶</span>
+                                                    <span class="node-icon">📊</span>
+                                                    <span class="node-name">data</span>
+                                                    <span class="node-meta">201 items</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tree-node" data-path="viking://user">
+                                        <div class="node-content folder">
+                                            <span class="expand-icon">▶</span>
+                                            <span class="node-icon">👤</span>
+                                            <span class="node-name">user</span>
+                                            <span class="node-meta">562 items</span>
+                                        </div>
+                                        <div class="tree-children">
+                                            <div class="tree-node" data-path="viking://user/memories">
+                                                <div class="node-content folder">
+                                                    <span class="expand-icon">▶</span>
+                                                    <span class="node-icon">🧠</span>
+                                                    <span class="node-name">memories</span>
+                                                    <span class="node-meta">234 items</span>
+                                                </div>
+                                            </div>
+                                            <div class="tree-node" data-path="viking://user/preferences">
+                                                <div class="node-content folder">
+                                                    <span class="expand-icon">▶</span>
+                                                    <span class="node-icon">⚙️</span>
+                                                    <span class="node-name">preferences</span>
+                                                    <span class="node-meta">45 items</span>
+                                                </div>
+                                            </div>
+                                            <div class="tree-node" data-path="viking://user/sessions">
+                                                <div class="node-content folder">
+                                                    <span class="expand-icon">▶</span>
+                                                    <span class="node-icon">💬</span>
+                                                    <span class="node-name">sessions</span>
+                                                    <span class="node-meta">283 items</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tree-node" data-path="viking://agent">
+                                        <div class="node-content folder">
+                                            <span class="expand-icon">▶</span>
+                                            <span class="node-icon">🤖</span>
+                                            <span class="node-name">agent</span>
+                                            <span class="node-meta">324 items</span>
+                                        </div>
+                                        <div class="tree-children">
+                                            <div class="tree-node" data-path="viking://agent/skills">
+                                                <div class="node-content folder">
+                                                    <span class="expand-icon">▶</span>
+                                                    <span class="node-icon">⚡</span>
+                                                    <span class="node-name">skills</span>
+                                                    <span class="node-meta">156 items</span>
+                                                </div>
+                                            </div>
+                                            <div class="tree-node" data-path="viking://agent/tools">
+                                                <div class="node-content folder">
+                                                    <span class="expand-icon">▶</span>
+                                                    <span class="node-icon">🔧</span>
+                                                    <span class="node-name">tools</span>
+                                                    <span class="node-meta">89 items</span>
+                                                </div>
+                                            </div>
+                                            <div class="tree-node" data-path="viking://agent/prompts">
+                                                <div class="node-content folder">
+                                                    <span class="expand-icon">▶</span>
+                                                    <span class="node-icon">📝</span>
+                                                    <span class="node-name">prompts</span>
+                                                    <span class="node-meta">79 items</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="file-preview">
+                            <div class="preview-header">
+                                <h4>Preview</h4>
+                                <span class="preview-path">viking:///</span>
+                            </div>
+                            <div class="preview-content">
+                                <div class="preview-empty">Select a file to preview</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Context Layers Section -->
+            <section id="layers" class="content-section">
+                <div class="section-header">
+                    <h1>Context Layers</h1>
+                    <p class="subtitle">L0/L1/L2 分层上下文加载</p>
+                </div>
+                <div class="layers-container">
+                    <div class="layers-diagram">
+                        <div class="layer l0 active">
+                            <div class="layer-header">
+                                <span class="layer-badge">L0</span>
+                                <span class="layer-name">Working Memory</span>
+                            </div>
+                            <div class="layer-content">
+                                <div class="layer-stats">
+                                    <div class="stat">
+                                        <span class="stat-name">Token Limit</span>
+                                        <span class="stat-val">4,000</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-name">Current Usage</span>
+                                        <span class="stat-val">3,247</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-name">Load Time</span>
+                                        <span class="stat-val">&lt;10ms</span>
+                                    </div>
+                                </div>
+                                <div class="layer-items">
+                                    <div class="layer-item">Current conversation</div>
+                                    <div class="layer-item">Active task context</div>
+                                    <div class="layer-item">Immediate references</div>
+                                </div>
+                            </div>
+                            <div class="token-bar">
+                                <div class="token-fill" style="width: 81%"></div>
+                                <span class="token-text">81% (3,247 / 4,000)</span>
+                            </div>
+                        </div>
+                        <div class="layer l1">
+                            <div class="layer-header">
+                                <span class="layer-badge">L1</span>
+                                <span class="layer-name">Session Context</span>
+                            </div>
+                            <div class="layer-content">
+                                <div class="layer-stats">
+                                    <div class="stat">
+                                        <span class="stat-name">Token Limit</span>
+                                        <span class="stat-val">16,000</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-name">Current Usage</span>
+                                        <span class="stat-val">8,432</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-name">Load Time</span>
+                                        <span class="stat-val">~50ms</span>
+                                    </div>
+                                </div>
+                                <div class="layer-items">
+                                    <div class="layer-item">Session history</div>
+                                    <div class="layer-item">Recent memories</div>
+                                    <div class="layer-item">Task summaries</div>
+                                </div>
+                            </div>
+                            <div class="token-bar">
+                                <div class="token-fill" style="width: 53%"></div>
+                                <span class="token-text">53% (8,432 / 16,000)</span>
+                            </div>
+                        </div>
+                        <div class="layer l2">
+                            <div class="layer-header">
+                                <span class="layer-badge">L2</span>
+                                <span class="layer-name">Long-term Memory</span>
+                            </div>
+                            <div class="layer-content">
+                                <div class="layer-stats">
+                                    <div class="stat">
+                                        <span class="stat-name">Token Limit</span>
+                                        <span class="stat-val">Unlimited</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-name">Indexed Items</span>
+                                        <span class="stat-val">12,847</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-name">Retrieval Time</span>
+                                        <span class="stat-val">~200ms</span>
+                                    </div>
+                                </div>
+                                <div class="layer-items">
+                                    <div class="layer-item">Compressed memories</div>
+                                    <div class="layer-item">Knowledge base</div>
+                                    <div class="layer-item">Historical patterns</div>
+                                </div>
+                            </div>
+                            <div class="token-bar l2-bar">
+                                <div class="token-fill" style="width: 35%"></div>
+                                <span class="token-text">On-demand retrieval</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="token-comparison">
+                        <h3>Token Consumption Comparison</h3>
+                        <div class="comparison-chart">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Traditional (All-in-One)</div>
+                                <div class="comparison-bar">
+                                    <div class="bar-fill traditional" style="width: 100%">
+                                        <span>128,000 tokens</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">OpenViking (Layered)</div>
+                                <div class="comparison-bar">
+                                    <div class="bar-fill layered" style="width: 25%">
+                                        <span>11,679 tokens (91% ↓)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recursive Retrieval Section -->
+            <section id="retrieval" class="content-section">
+                <div class="section-header">
+                    <h1>Recursive Retrieval</h1>
+                    <p class="subtitle">目录递归检索流程演示</p>
+                </div>
+                <div class="retrieval-container">
+                    <div class="retrieval-controls">
+                        <input type="text" class="search-input" id="retrieval-query" placeholder="Enter search query..." value="API authentication flow">
+                        <button class="btn-primary" id="start-retrieval">
+                            <span>🚀</span> Start Retrieval
+                        </button>
+                    </div>
+                    <div class="retrieval-flow" id="retrieval-flow">
+                        <div class="flow-step" data-step="1">
+                            <div class="step-header">
+                                <span class="step-number">1</span>
+                                <span class="step-title">Intent Analysis</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-desc">Analyzing query semantics and determining search strategy...</div>
+                                <div class="step-result hidden">
+                                    <code>Intent: code_search | Scope: authentication | Priority: security-related</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flow-connector">→</div>
+                        <div class="flow-step" data-step="2">
+                            <div class="step-header">
+                                <span class="step-number">2</span>
+                                <span class="step-title">Initial Positioning</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-desc">Locating relevant directories based on intent...</div>
+                                <div class="step-result hidden">
+                                    <code>viking://resources/code/auth/ → viking://resources/docs/api/security/</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flow-connector">→</div>
+                        <div class="flow-step" data-step="3">
+                            <div class="step-header">
+                                <span class="step-number">3</span>
+                                <span class="step-title">Fine Exploration</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-desc">Scanning directory contents for matches...</div>
+                                <div class="step-result hidden">
+                                    <code>Found 23 files | Relevance scores computed</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flow-connector">→</div>
+                        <div class="flow-step" data-step="4">
+                            <div class="step-header">
+                                <span class="step-number">4</span>
+                                <span class="step-title">Recursive Deepening</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-desc">Exploring subdirectories and related resources...</div>
+                                <div class="step-result hidden">
+                                    <code>Depth: 3 levels | 156 nodes traversed</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flow-connector">→</div>
+                        <div class="flow-step" data-step="5">
+                            <div class="step-header">
+                                <span class="step-number">5</span>
+                                <span class="step-title">Result Aggregation</span>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-desc">Merging and ranking results...</div>
+                                <div class="step-result hidden">
+                                    <code>12 results aggregated | Ranked by relevance</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="retrieval-results hidden" id="retrieval-results">
+                        <h4>Retrieval Results</h4>
+                        <div class="results-list">
+                            <div class="result-item">
+                                <span class="result-rank">#1</span>
+                                <span class="result-path">viking://resources/code/auth/oauth2.py</span>
+                                <span class="result-score">0.94</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-rank">#2</span>
+                                <span class="result-path">viking://resources/docs/api/security/jwt.md</span>
+                                <span class="result-score">0.89</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-rank">#3</span>
+                                <span class="result-path">viking://resources/code/middleware/auth.go</span>
+                                <span class="result-score">0.87</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session Management Section -->
+            <section id="session" class="content-section">
+                <div class="section-header">
+                    <h1>Session Management</h1>
+                    <p class="subtitle">会话记忆自动提取和迭代过程</p>
+                </div>
+                <div class="session-container">
+                    <div class="session-timeline">
+                        <div class="timeline-header">
+                            <h3>Session Lifecycle</h3>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item active">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Active Session</div>
+                                    <div class="timeline-desc">Current conversation in progress</div>
+                                    <div class="timeline-meta">Session ID: sess_20240409_001 | Messages: 47</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Compression Pending</div>
+                                    <div class="timeline-desc">Session approaching token threshold</div>
+                                    <div class="timeline-meta">Threshold: 16,000 tokens | Current: 14,234</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Memory Extraction</div>
+                                    <div class="timeline-desc">Key information identified and extracted</div>
+                                    <div class="timeline-meta">3 memories extracted | 2 decisions logged</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Archive Complete</div>
+                                    <div class="timeline-desc">Session compressed and archived to L2</div>
+                                    <div class="timeline-meta">Compressed size: 1,247 tokens (92% reduction)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="memory-extraction">
+                        <div class="extraction-header">
+                            <h3>Memory Extraction Preview</h3>
+                        </div>
+                        <div class="extraction-content">
+                            <div class="memory-item">
+                                <div class="memory-header">
+                                    <span class="memory-type">decision</span>
+                                    <span class="memory-time">Today 11:32</span>
+                                </div>
+                                <div class="memory-body">
+                                    User prefers using OAuth2 for API authentication over JWT due to existing infrastructure.
+                                </div>
+                            </div>
+                            <div class="memory-item">
+                                <div class="memory-header">
+                                    <span class="memory-type">fact</span>
+                                    <span class="memory-time">Today 11:15</span>
+                                </div>
+                                <div class="memory-body">
+                                    Project uses Python 3.11 with FastAPI framework for backend services.
+                                </div>
+                            </div>
+                            <div class="memory-item">
+                                <div class="memory-header">
+                                    <span class="memory-type">preference</span>
+                                    <span class="memory-time">Today 10:45</span>
+                                </div>
+                                <div class="memory-body">
+                                    User prefers detailed code comments and type hints in all generated code.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Section -->
+            <section id="search" class="content-section">
+                <div class="section-header">
+                    <h1>Search</h1>
+                    <p class="subtitle">语义搜索 - find & grep 模式</p>
+                </div>
+                <div class="search-container">
+                    <div class="search-modes">
+                        <button class="mode-btn active" data-mode="find">find</button>
+                        <button class="mode-btn" data-mode="grep">grep</button>
+                    </div>
+                    <div class="search-input-container">
+                        <input type="text" class="search-input" id="search-input" placeholder="Enter search query...">
+                        <button class="btn-search" id="search-btn">
+                            <span>🔍</span> Search
+                        </button>
+                    </div>
+                    <div class="search-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="search-recursive" checked>
+                            <span>Recursive</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="search-semantic">
+                            <span>Semantic Search</span>
+                        </label>
+                        <select class="select-input" id="search-layer">
+                            <option value="all">All Layers</option>
+                            <option value="L0">L0 Only</option>
+                            <option value="L1">L1 Only</option>
+                            <option value="L2">L2 Only</option>
+                        </select>
+                    </div>
+                    <div class="search-results" id="search-results">
+                        <div class="results-header">
+                            <span class="results-count">No results yet</span>
+                            <span class="results-time"></span>
+                        </div>
+                        <div class="results-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance Section -->
+            <section id="performance" class="content-section">
+                <div class="section-header">
+                    <h1>Performance</h1>
+                    <p class="subtitle">OpenClaw 集成性能对比</p>
+                </div>
+                <div class="performance-container">
+                    <div class="performance-cards">
+                        <div class="perf-card highlight">
+                            <div class="perf-icon">📈</div>
+                            <div class="perf-value">+43%</div>
+                            <div class="perf-label">Task Completion Rate</div>
+                            <div class="perf-desc">Improved from 58% to 83%</div>
+                        </div>
+                        <div class="perf-card highlight">
+                            <div class="perf-icon">💰</div>
+                            <div class="perf-value">-91%</div>
+                            <div class="perf-label">Token Cost Reduction</div>
+                            <div class="perf-desc">From 128K to 11.7K avg tokens</div>
+                        </div>
+                        <div class="perf-card">
+                            <div class="perf-icon">⚡</div>
+                            <div class="perf-value">2.3x</div>
+                            <div class="perf-label">Response Speed</div>
+                            <div class="perf-desc">Faster context retrieval</div>
+                        </div>
+                        <div class="perf-card">
+                            <div class="perf-icon">🎯</div>
+                            <div class="perf-value">94%</div>
+                            <div class="perf-label">Relevance Accuracy</div>
+                            <div class="perf-desc">Context relevance score</div>
+                        </div>
+                    </div>
+                    <div class="performance-table">
+                        <h3>Benchmark Comparison</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Without OpenViking</th>
+                                    <th>With OpenViking</th>
+                                    <th>Improvement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Avg. Context Tokens</td>
+                                    <td class="value-bad">128,000</td>
+                                    <td class="value-good">11,679</td>
+                                    <td class="value-good">-91%</td>
+                                </tr>
+                                <tr>
+                                    <td>Task Success Rate</td>
+                                    <td class="value-bad">58%</td>
+                                    <td class="value-good">83%</td>
+                                    <td class="value-good">+43%</td>
+                                </tr>
+                                <tr>
+                                    <td>Retrieval Time (avg)</td>
+                                    <td class="value-bad">1.2s</td>
+                                    <td class="value-good">0.23s</td>
+                                    <td class="value-good">-81%</td>
+                                </tr>
+                                <tr>
+                                    <td>Memory Usage</td>
+                                    <td class="value-bad">4.2 GB</td>
+                                    <td class="value-good">0.8 GB</td>
+                                    <td class="value-good">-81%</td>
+                                </tr>
+                                <tr>
+                                    <td>Context Relevance</td>
+                                    <td class="value-bad">67%</td>
+                                    <td class="value-good">94%</td>
+                                    <td class="value-good">+40%</td>
+                                </tr>
+                                <tr>
+                                    <td>Session Longevity</td>
+                                    <td class="value-bad">~50 turns</td>
+                                    <td class="value-good">~500 turns</td>
+                                    <td class="value-good">10x</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="performance-chart">
+                        <h3>Token Usage Over Time</h3>
+                        <div class="chart-container">
+                            <canvas id="tokenChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Retrieval Trace Section -->
+            <section id="trace" class="content-section">
+                <div class="section-header">
+                    <h1>Retrieval Trace</h1>
+                    <p class="subtitle">检索轨迹可视化</p>
+                </div>
+                <div class="trace-container">
+                    <div class="trace-controls">
+                        <select class="select-input" id="trace-session">
+                            <option value="recent">Most Recent Retrieval</option>
+                            <option value="sess1">Session: API Auth Query</option>
+                            <option value="sess2">Session: Code Analysis</option>
+                        </select>
+                        <button class="btn-secondary" id="replay-trace">
+                            <span>▶</span> Replay Trace
+                        </button>
+                    </div>
+                    <div class="trace-visualization">
+                        <div class="trace-tree" id="trace-tree">
+                            <div class="trace-node root expanded">
+                                <div class="node-row">
+                                    <span class="tree-expand">▼</span>
+                                    <span class="node-path">viking://</span>
+                                    <span class="node-action">ROOT</span>
+                                </div>
+                                <div class="trace-children">
+                                    <div class="trace-node expanded highlighted">
+                                        <div class="node-row">
+                                            <span class="tree-expand">▼</span>
+                                            <span class="node-path">resources/</span>
+                                            <span class="node-action">SCAN</span>
+                                            <span class="node-score">0.85</span>
+                                        </div>
+                                        <div class="trace-children">
+                                            <div class="trace-node expanded highlighted">
+                                                <div class="node-row">
+                                                    <span class="tree-expand">▼</span>
+                                                    <span class="node-path">code/</span>
+                                                    <span class="node-action">DESCEND</span>
+                                                    <span class="node-score">0.92</span>
+                                                </div>
+                                                <div class="trace-children">
+                                                    <div class="trace-node result">
+                                                        <div class="node-row">
+                                                            <span class="tree-expand">•</span>
+                                                            <span class="node-path">auth/oauth2.py</span>
+                                                            <span class="node-action">MATCH</span>
+                                                            <span class="node-score">0.94</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="trace-node result">
+                                                        <div class="node-row">
+                                                            <span class="tree-expand">•</span>
+                                                            <span class="node-path">middleware/auth.go</span>
+                                                            <span class="node-action">MATCH</span>
+                                                            <span class="node-score">0.87</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="trace-node expanded">
+                                                <div class="node-row">
+                                                    <span class="tree-expand">▼</span>
+                                                    <span class="node-path">docs/</span>
+                                                    <span class="node-action">SCAN</span>
+                                                    <span class="node-score">0.78</span>
+                                                </div>
+                                                <div class="trace-children">
+                                                    <div class="trace-node result">
+                                                        <div class="node-row">
+                                                            <span class="tree-expand">•</span>
+                                                            <span class="node-path">api/security/jwt.md</span>
+                                                            <span class="node-action">MATCH</span>
+                                                            <span class="node-score">0.89</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="trace-node">
+                                        <div class="node-row">
+                                            <span class="tree-expand">▶</span>
+                                            <span class="node-path">user/</span>
+                                            <span class="node-action">SKIPPED</span>
+                                            <span class="node-score">0.12</span>
+                                        </div>
+                                    </div>
+                                    <div class="trace-node">
+                                        <div class="node-row">
+                                            <span class="tree-expand">▶</span>
+                                            <span class="node-path">agent/</span>
+                                            <span class="node-action">SKIPPED</span>
+                                            <span class="node-score">0.08</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="trace-stats">
+                            <div class="trace-stat">
+                                <span class="stat-label">Nodes Traversed</span>
+                                <span class="stat-value">156</span>
+                            </div>
+                            <div class="trace-stat">
+                                <span class="stat-label">Results Found</span>
+                                <span class="stat-value">12</span>
+                            </div>
+                            <div class="trace-stat">
+                                <span class="stat-label">Time Taken</span>
+                                <span class="stat-value">234ms</span>
+                            </div>
+                            <div class="trace-stat">
+                                <span class="stat-label">Cache Hits</span>
+                                <span class="stat-value">89</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trace-log">
+                        <h4>Trace Log</h4>
+                        <div class="terminal">
+                            <div class="terminal-line"><span class="timestamp">[12:25:01.234]</span> <span class="op">START</span> retrieval: query="API authentication"</div>
+                            <div class="terminal-line"><span class="timestamp">[12:25:01.235]</span> <span class="op">INTENT</span> analysis complete: type=code_search</div>
+                            <div class="terminal-line"><span class="timestamp">[12:25:01.238]</span> <span class="op">SCAN</span> viking://resources → 847 items</div>
+                            <div class="terminal-line"><span class="timestamp">[12:25:01.241]</span> <span class="op">DESCEND</span> viking://resources/code → score=0.92</div>
+                            <div class="terminal-line"><span class="timestamp">[12:25:01.245]</span> <span class="op">MATCH</span> auth/oauth2.py → relevance=0.94 ✓</div>
+                            <div class="terminal-line"><span class="timestamp">[12:25:01.248]</span> <span class="op">MATCH</span> middleware/auth.go → relevance=0.87 ✓</div>
+                            <div class="terminal-line"><span class="timestamp">[12:25:01.252]</span> <span class="op">DESCEND</span> viking://resources/docs → score=0.78</div>
+                            <div class="terminal-line"><span class="timestamp">[12:25:01.256]</span> <span class="op">MATCH</span> api/security/jwt.md → relevance=0.89 ✓</div>
+                            <div class="terminal-line"><span class="timestamp">[12:25:01.468]</span> <span class="op">COMPLETE</span> 12 results in 234ms</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
