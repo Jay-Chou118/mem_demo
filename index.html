@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Memory System Demo - 选择记忆库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 50%, #0d1117 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e6edf3;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 40px;
+            max-width: 900px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #00d4aa, #58a6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: #8b949e;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+        
+        .card {
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #58a6ff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card.viking {
+            border-color: #f97316;
+        }
+        
+        .card.viking:hover {
+            border-color: #fb923c;
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.2);
+        }
+        
+        .card.mempalace {
+            border-color: #00d4aa;
+        }
+        
+        .card.mempalace:hover {
+            border-color: #34d399;
+            box-shadow: 0 20px 40px rgba(0, 212, 170, 0.2);
+        }
+        
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .card-desc {
+            color: #8b949e;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        
+        .tag {
+            background: rgba(88, 166, 255, 0.1);
+            color: #58a6ff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+        
+        .tag.viking {
+            background: rgba(249, 115, 22, 0.1);
+            color: #fb923c;
+        }
+        
+        .tag.mempalace {
+            background: rgba(0, 212, 170, 0.1);
+            color: #34d399;
+        }
+        
+        .footer {
+            margin-top: 3rem;
+            color: #484f58;
+            font-size: 0.875rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 AI Memory System Demo</h1>
+        <p class="subtitle">选择你想要体验的记忆库系统</p>
+        
+        <div class="cards">
+            <a href="openviking.html" class="card viking">
+                <div class="card-icon">⚔️</div>
+                <div class="card-title">OpenViking</div>
+                <div class="card-desc">
+                    火山引擎开源的 AI Agent 上下文数据库。文件系统范式，L0/L1/L2 分层加载，目录递归检索。
+                </div>
+                <div class="card-tags">
+                    <span class="tag viking">上下文数据库</span>
+                    <span class="tag viking">文件系统范式</span>
+                    <span class="tag viking">43% 效果提升</span>
+                    <span class="tag viking">91% Token 节省</span>
+                </div>
+            </a>
+            
+            <a href="mempalace.html" class="card mempalace">
+                <div class="card-icon">🏛️</div>
+                <div class="card-title">MemPalace</div>
+                <div class="card-desc">
+                    轻量级个人 AI 记忆系统。4层记忆栈，ChromaDB 向量存储，AAAK 压缩，无 API 依赖。
+                </div>
+                <div class="card-tags">
+                    <span class="tag mempalace">本地部署</span>
+                    <span class="tag mempalace">4层记忆栈</span>
+                    <span class="tag mempalace">30x 压缩</span>
+                    <span class="tag mempalace">免费开源</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>OpenViking × MemPalace - AI 记忆系统 Demo</p>
+        </div>
+    </div>
+</body>
+</html>

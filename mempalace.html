@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemPalace - AI Memory System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏导航 -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="2" width="28" height="28" rx="6" stroke="#00d4aa" stroke-width="2"/>
+                        <path d="M8 22L12 10L16 18L20 12L24 22" stroke="#00d4aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="10" r="2" fill="#00d4aa"/>
+                        <circle cx="20" cy="12" r="2" fill="#00d4aa"/>
+                    </svg>
+                    <span>MemPalace</span>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#memory-stack" class="nav-item" data-section="memory-stack">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z"/>
+                        <path d="M12 12L20 7"/>
+                        <path d="M12 12V22"/>
+                        <path d="M12 12L4 7"/>
+                    </svg>
+                    <span>Memory Stack</span>
+                </a>
+                <a href="#mine" class="nav-item" data-section="mine">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6C5 2 4 3 4 4V20C4 21 5 22 6 22H18C19 22 20 21 20 20V8L14 2Z"/>
+                        <path d="M14 2V8H20"/>
+                        <path d="M12 18V12"/>
+                        <path d="M9 15H15"/>
+                    </svg>
+                    <span>Mine</span>
+                </a>
+                <a href="#search" class="nav-item" data-section="search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21L16.65 16.65"/>
+                    </svg>
+                    <span>Search</span>
+                </a>
+                <a href="#knowledge-graph" class="nav-item" data-section="knowledge-graph">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <circle cx="4" cy="6" r="2"/>
+                        <circle cx="20" cy="6" r="2"/>
+                        <circle cx="4" cy="18" r="2"/>
+                        <circle cx="20" cy="18" r="2"/>
+                        <path d="M9.5 10.5L5.5 7.5"/>
+                        <path d="M14.5 10.5L18.5 7.5"/>
+                        <path d="M9.5 13.5L5.5 16.5"/>
+                        <path d="M14.5 13.5L18.5 16.5"/>
+                    </svg>
+                    <span>Knowledge Graph</span>
+                </a>
+                <a href="#compression" class="nav-item" data-section="compression">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 14H10V20"/>
+                        <path d="M20 10H14V4"/>
+                        <path d="M14 10L21 3"/>
+                        <path d="M3 21L10 14"/>
+                    </svg>
+                    <span>AAAK Compression</span>
+                </a>
+                <a href="#wakeup" class="nav-item" data-section="wakeup">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z"/>
+                        <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21"/>
+                    </svg>
+                    <span>Wake-up</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>System Active</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">Memory Palace Overview</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8C20.9996 7.6493 20.9071 7.3048 20.7315 7.00017C20.556 6.69555 20.3037 6.44177 20 6.265L13 2.265C12.696 2.08841 12.3511 1.99561 12 1.99561C11.6489 1.99561 11.304 2.08841 11 2.265L4 6.265C3.69626 6.44177 3.44398 6.69555 3.26846 7.00017C3.09294 7.3048 3.00036 7.6493 3 8V16C3.00036 16.3507 3.09294 16.6952 3.26846 16.9998C3.44398 17.3045 3.69626 17.5582 4 17.735L11 21.735C11.304 21.9116 11.6489 22.0044 12 22.0044C12.3511 22.0044 12.696 21.9116 13 21.735L20 17.735C20.3037 17.5582 20.556 17.3045 20.7315 16.9998C20.9071 16.6952 20.9996 16.3507 21 16Z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Memories</h3>
+                            <p class="stat-value" id="total-memories">2,847</p>
+                            <span class="stat-change positive">+127 this week</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon wings">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Active Wings</h3>
+                            <p class="stat-value">7</p>
+                            <span class="stat-label">Memory Wings</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon search">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="M21 21L16.65 16.65"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Search Queries</h3>
+                            <p class="stat-value">15,234</p>
+                            <span class="stat-change positive">+89% accuracy</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon compression">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"/>
+                                <path d="M7 10L12 15L17 10"/>
+                                <path d="M12 15V3"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Compression Ratio</h3>
+                            <p class="stat-value">29.7x</p>
+                            <span class="stat-label">AAAK Dialect</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-card">
+                        <h3>Memory Distribution by Wing</h3>
+                        <div class="wing-bars">
+                            <div class="wing-bar">
+                                <span class="wing-name">Project Alpha</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 85%;" data-value="847"></div>
+                                </div>
+                                <span class="wing-count">847</span>
+                            </div>
+                            <div class="wing-bar">
+                                <span class="wing-name">Work Notes</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 72%;" data-value="720"></div>
+                                </div>
+                                <span class="wing-count">720</span>
+                            </div>
+                            <div class="wing-bar">
+                                <span class="wing-name">Personal</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 58%;" data-value="580"></div>
+                                </div>
+                                <span class="wing-count">580</span>
+                            </div>
+                            <div class="wing-bar">
+                                <span class="wing-name">Research</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 45%;" data-value="450"></div>
+                                </div>
+                                <span class="wing-count">450</span>
+                            </div>
+                            <div class="wing-bar">
+                                <span class="wing-name">Meetings</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 15%;" data-value="150"></div>
+                                </div>
+                                <span class="wing-count">150</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon added">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 5V19M5 12H19"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <p>Added 45 memories from <strong>src/</strong></p>
+                                    <span>2 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon search-act">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <path d="M21 21L16.65 16.65"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <p>Search: <strong>"authentication flow"</strong></p>
+                                    <span>15 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon compressed">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"/>
+                                        <path d="M7 10L12 15L17 10"/>
+                                        <path d="M12 15V3"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <p>Compressed <strong>8,420 tokens</strong> → 283</p>
+                                    <span>1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon entity">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <circle cx="4" cy="6" r="2"/>
+                                        <circle cx="20" cy="6" r="2"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <p>Detected entity: <strong>"Alice Chen"</strong></p>
+                                    <span>3 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Memory Stack -->
+            <section id="memory-stack" class="content-section">
+                <div class="section-header">
+                    <h1>Memory Stack</h1>
+                    <p class="subtitle">4-Layer Architecture Visualization</p>
+                </div>
+                
+                <div class="stack-container">
+                    <div class="stack-layer l0">
+                        <div class="layer-header">
+                            <span class="layer-badge">L0</span>
+                            <h3>Identity Layer</h3>
+                            <span class="token-count">~100 tokens</span>
+                        </div>
+                        <div class="layer-content">
+                            <div class="layer-visual">
+                                <div class="token-bar">
+                                    <div class="token-fill" style="width: 5%;"></div>
+                                </div>
+                                <span class="token-label">Minimal footprint</span>
+                            </div>
+                            <p class="layer-desc">Core identity and essential context. Always loaded, never compressed.</p>
+                            <div class="layer-example">
+                                <code>{"identity": "AI Assistant", "context": "Project Alpha development", "preferences": ["Python", "Clean Code"]}</code>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stack-connector">
+                        <svg width="24" height="40" viewBox="0 0 24 40">
+                            <path d="M12 0 L12 40" stroke="#00d4aa" stroke-width="2" stroke-dasharray="4 4"/>
+                            <circle cx="12" cy="20" r="4" fill="#00d4aa"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="stack-layer l1">
+                        <div class="layer-header">
+                            <span class="layer-badge">L1</span>
+                            <h3>Core Stories</h3>
+                            <span class="token-count">~500-800 tokens</span>
+                        </div>
+                        <div class="layer-content">
+                            <div class="layer-visual">
+                                <div class="token-bar">
+                                    <div class="token-fill" style="width: 25%;"></div>
+                                </div>
+                                <span class="token-label">Key narratives</span>
+                            </div>
+                            <p class="layer-desc">Essential narratives and frequently accessed memories. Compressed summaries of important events.</p>
+                            <div class="layer-example">
+                                <code>{"stories": ["User prefers dark mode", "Last project: React dashboard", "Team uses Git flow"]}</code>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stack-connector">
+                        <svg width="24" height="40" viewBox="0 0 24 40">
+                            <path d="M12 0 L12 40" stroke="#00d4aa" stroke-width="2" stroke-dasharray="4 4"/>
+                            <circle cx="12" cy="20" r="4" fill="#00d4aa"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="stack-layer l2">
+                        <div class="layer-header">
+                            <span class="layer-badge">L2</span>
+                            <h3>On-Demand Retrieval</h3>
+                            <span class="token-count">Variable</span>
+                        </div>
+                        <div class="layer-content">
+                            <div class="layer-visual">
+                                <div class="token-bar">
+                                    <div class="token-fill" style="width: 60%;"></div>
+                                </div>
+                                <span class="token-label">Semantic search</span>
+                            </div>
+                            <p class="layer-desc">Vector-indexed memories retrieved via semantic search. Loaded when relevant to current context.</p>
+                            <div class="layer-example">
+                                <code>Query: "authentication" → Returns: 15 related chunks (similarity > 0.75)</code>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stack-connector">
+                        <svg width="24" height="40" viewBox="0 0 24 40">
+                            <path d="M12 0 L12 40" stroke="#00d4aa" stroke-width="2" stroke-dasharray="4 4"/>
+                            <circle cx="12" cy="20" r="4" fill="#00d4aa"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="stack-layer l3">
+                        <div class="layer-header">
+                            <span class="layer-badge">L3</span>
+                            <h3>Deep Search</h3>
+                            <span class="token-count">Full Scan</span>
+                        </div>
+                        <div class="layer-content">
+                            <div class="layer-visual">
+                                <div class="token-bar">
+                                    <div class="token-fill" style="width: 100%;"></div>
+                                </div>
+                                <span class="token-label">Complete archive</span>
+                            </div>
+                            <p class="layer-desc">Full memory archive with deep search capabilities. Used for comprehensive analysis and rare retrievals.</p>
+                            <div class="layer-example">
+                                <code>Full scan: 2,847 memories, 1.2M tokens → Top 50 results ranked by relevance</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stack-summary">
+                    <div class="summary-item">
+                        <h4>Total Capacity</h4>
+                        <p>~1.5M tokens indexed</p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>Active Memory</h4>
+                        <p>L0+L1: ~600-900 tokens</p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>Efficiency</h4>
+                        <p>~0.06% active footprint</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mine -->
+            <section id="mine" class="content-section">
+                <div class="section-header">
+                    <h1>Mine</h1>
+                    <p class="subtitle">File & Conversation Mining</p>
+                </div>
+                
+                <div class="mine-container">
+                    <div class="mine-tabs">
+                        <button class="mine-tab active" data-tab="files">File Mining</button>
+                        <button class="mine-tab" data-tab="convo">Conversation Mining</button>
+                    </div>
+                    
+                    <div class="mine-content">
+                        <div id="files-tab" class="tab-content active">
+                            <div class="upload-zone" id="upload-zone">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"/>
+                                    <path d="M17 8L12 3L7 8"/>
+                                    <path d="M12 3V15"/>
+                                </svg>
+                                <p>Drag & drop a directory or <span class="link">browse</span></p>
+                                <span class="upload-hint">Supported: .py, .js, .md, .txt, .json</span>
+                            </div>
+                            
+                            <div class="mine-process" id="mine-process">
+                                <div class="process-step">
+                                    <div class="step-icon scanning">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 19C22 19.5304 21.7893 20.0391 21.4142 20.4142C21.0391 20.7893 20.5304 21 20 21H4C3.46957 21 2.96086 20.7893 2.58579 20.4142C2.21071 20.0391 2 19.5304 2 19V5C2 4.46957 2.21071 3.96086 2.58579 3.58579C2.96086 3.21071 3.46957 3 4 3H9L11 6H20C20.5304 6 21.0391 6.21071 21.4142 6.58579C21.7893 6.96086 22 7.46957 22 8V19Z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="step-content">
+                                        <h4>Scan Directory</h4>
+                                        <p class="step-status">Ready</p>
+                                    </div>
+                                    <div class="step-progress">
+                                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="process-step">
+                                    <div class="step-icon chunking">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                            <path d="M3 9H21"/>
+                                            <path d="M9 21V9"/>
+                                        </svg>
+                                    </div>
+                                    <div class="step-content">
+                                        <h4>Chunk Files</h4>
+                                        <p class="step-status">Pending</p>
+                                    </div>
+                                    <div class="step-progress">
+                                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="process-step">
+                                    <div class="step-icon embedding">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <path d="M12 6V12L16 14"/>
+                                        </svg>
+                                    </div>
+                                    <div class="step-content">
+                                        <h4>Generate Embeddings</h4>
+                                        <p class="step-status">Pending</p>
+                                    </div>
+                                    <div class="step-progress">
+                                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="process-step">
+                                    <div class="step-icon storing">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16L21 8V19C21 20.1046 20.1046 21 19 21Z"/>
+                                            <path d="M17 21V13H7V21"/>
+                                            <path d="M7 3V8H15"/>
+                                        </svg>
+                                    </div>
+                                    <div class="step-content">
+                                        <h4>Store to Palace</h4>
+                                        <p class="step-status">Pending</p>
+                                    </div>
+                                    <div class="step-progress">
+                                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-primary" id="start-mine-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                                Start Mining
+                            </button>
+                        </div>
+                        
+                        <div id="convo-tab" class="tab-content">
+                            <div class="convo-import">
+                                <h3>Import Chat History</h3>
+                                <p>Paste or upload conversation logs to extract memories</p>
+                                <textarea class="convo-textarea" placeholder="Paste conversation text here...&#10;&#10;Supports formats:&#10;- ChatGPT exports&#10;- Claude conversations&#10;- Slack/Discord logs&#10;- Plain text conversations"></textarea>
+                                <button class="btn-secondary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"/>
+                                        <path d="M17 8L12 3L7 8"/>
+                                        <path d="M12 3V15"/>
+                                    </svg>
+                                    Extract Memories
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search -->
+            <section id="search" class="content-section">
+                <div class="section-header">
+                    <h1>Search</h1>
+                    <p class="subtitle">Semantic Memory Retrieval</p>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="M21 21L16.65 16.65"/>
+                        </svg>
+                        <input type="text" id="search-input" placeholder="Search memories... (e.g., 'authentication flow', 'meeting with Alice')">
+                        <button class="search-btn" id="search-btn">Search</button>
+                    </div>
+                    
+                    <div class="search-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked> Include L2 (Vector Search)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Deep Search (L3)
+                        </label>
+                        <select class="wing-select">
+                            <option value="all">All Wings</option>
+                            <option value="project-alpha">Project Alpha</option>
+                            <option value="work-notes">Work Notes</option>
+                            <option value="personal">Personal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="search-results" id="search-results">
+                        <div class="results-header">
+                            <span class="results-count">Showing 5 of 127 results</span>
+                            <span class="results-time">Query time: 23ms</span>
+                        </div>
+                        
+                        <div class="result-item">
+                            <div class="result-score">
+                                <div class="score-circle" style="--score: 0.94;">
+                                    <span>0.94</span>
+                                </div>
+                            </div>
+                            <div class="result-content">
+                                <h4>Authentication Flow Implementation</h4>
+                                <p>Implemented OAuth2 authentication with JWT tokens. The flow includes login, token refresh, and logout endpoints. User sessions are managed via Redis cache...</p>
+                                <div class="result-meta">
+                                    <span class="meta-wing">Project Alpha</span>
+                                    <span class="meta-date">2024-01-15</span>
+                                    <span class="meta-layer">L2</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-item">
+                            <div class="result-score">
+                                <div class="score-circle" style="--score: 0.87;">
+                                    <span>0.87</span>
+                                </div>
+                            </div>
+                            <div class="result-content">
+                                <h4>Security Best Practices Discussion</h4>
+                                <p>Discussed authentication security with the team. Decided to implement rate limiting on login endpoints and add 2FA support in the next sprint...</p>
+                                <div class="result-meta">
+                                    <span class="meta-wing">Work Notes</span>
+                                    <span class="meta-date">2024-01-10</span>
+                                    <span class="meta-layer">L2</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-item">
+                            <div class="result-score">
+                                <div class="score-circle" style="--score: 0.82;">
+                                    <span>0.82</span>
+                                </div>
+                            </div>
+                            <div class="result-content">
+                                <h4>API Authentication Middleware</h4>
+                                <p>Created middleware for authenticating API requests. Validates JWT tokens and attaches user context to request objects...</p>
+                                <div class="result-meta">
+                                    <span class="meta-wing">Project Alpha</span>
+                                    <span class="meta-date">2024-01-08</span>
+                                    <span class="meta-layer">L2</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-item">
+                            <div class="result-score">
+                                <div class="score-circle" style="--score: 0.76;">
+                                    <span>0.76</span>
+                                </div>
+                            </div>
+                            <div class="result-content">
+                                <h4>Session Management Design</h4>
+                                <p>Designed session management system with sliding expiration. Sessions auto-extend on activity and terminate after 30 days of inactivity...</p>
+                                <div class="result-meta">
+                                    <span class="meta-wing">Research</span>
+                                    <span class="meta-date">2024-01-05</span>
+                                    <span class="meta-layer">L3</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-item">
+                            <div class="result-score">
+                                <div class="score-circle" style="--score: 0.71;">
+                                    <span>0.71</span>
+                                </div>
+                            </div>
+                            <div class="result-content">
+                                <h4>User Preferences Storage</h4>
+                                <p>Implemented user preferences storage with encrypted fields for sensitive data like authentication tokens...</p>
+                                <div class="result-meta">
+                                    <span class="meta-wing">Personal</span>
+                                    <span class="meta-date">2024-01-02</span>
+                                    <span class="meta-layer">L3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Knowledge Graph -->
+            <section id="knowledge-graph" class="content-section">
+                <div class="section-header">
+                    <h1>Knowledge Graph</h1>
+                    <p class="subtitle">Entity Relationships & Temporal Validity</p>
+                </div>
+                
+                <div class="graph-container">
+                    <div class="graph-controls">
+                        <button class="graph-btn active" data-view="all">All</button>
+                        <button class="graph-btn" data-view="people">People</button>
+                        <button class="graph-btn" data-view="projects">Projects</button>
+                        <button class="graph-btn" data-view="concepts">Concepts</button>
+                    </div>
+                    
+                    <div class="graph-canvas" id="graph-canvas">
+                        <svg width="100%" height="100%" id="knowledge-graph-svg">
+                            <!-- Graph will be rendered here -->
+                        </svg>
+                    </div>
+                    
+                    <div class="graph-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot person"></span>
+                            <span>Person</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot project"></span>
+                            <span>Project</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot concept"></span>
+                            <span>Concept</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot event"></span>
+                            <span>Event</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="entity-panel">
+                    <h3>Recent Entities</h3>
+                    <div class="entity-list">
+                        <div class="entity-item">
+                            <div class="entity-icon person">AC</div>
+                            <div class="entity-info">
+                                <h4>Alice Chen</h4>
+                                <p>Product Manager • 47 connections</p>
+                                <span class="entity-timeline">Active: 2024-01-01 to present</span>
+                            </div>
+                        </div>
+                        <div class="entity-item">
+                            <div class="entity-icon project">PA</div>
+                            <div class="entity-info">
+                                <h4>Project Alpha</h4>
+                                <p>Main Project • 156 memories</p>
+                                <span class="entity-timeline">Started: 2023-06-15</span>
+                            </div>
+                        </div>
+                        <div class="entity-item">
+                            <div class="entity-icon concept">AUTH</div>
+                            <div class="entity-info">
+                                <h4>Authentication</h4>
+                                <p>Technical Concept • 89 references</p>
+                                <span class="entity-timeline">Mentioned: 2023-08-20 to present</span>
+                            </div>
+                        </div>
+                        <div class="entity-item">
+                            <div class="entity-icon event">M1</div>
+                            <div class="entity-info">
+                                <h4>Sprint Planning</h4>
+                                <p>Event • 23 participants</p>
+                                <span class="entity-timeline">Date: 2024-01-08</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AAAK Compression -->
+            <section id="compression" class="content-section">
+                <div class="section-header">
+                    <h1>AAAK Compression</h1>
+                    <p class="subtitle">Dialect-based Memory Compression (~30x)</p>
+                </div>
+                
+                <div class="compression-container">
+                    <div class="compression-panel">
+                        <div class="panel-header">
+                            <h3>Original Memory</h3>
+                            <span class="token-badge">1,247 tokens</span>
+                        </div>
+                        <div class="panel-content original">
+                            <p>The user and I had a discussion about implementing a new authentication system for their web application. They mentioned that they were concerned about security and wanted to use OAuth2 with JWT tokens. I suggested that we could use refresh tokens to maintain sessions and implement rate limiting on the login endpoint to prevent brute force attacks. We also discussed storing user sessions in Redis for better performance and scalability. The user agreed with this approach and asked me to create a detailed implementation plan. I provided them with a step-by-step guide that included setting up the OAuth2 provider, implementing the JWT token generation and validation logic, creating the refresh token rotation mechanism, and setting up Redis for session storage. We also talked about adding two-factor authentication in the future and the user seemed interested in exploring this option for enhanced security...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="compression-arrow">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12H19"/>
+                            <path d="M13 5L20 12L13 19"/>
+                        </svg>
+                        <span class="compression-ratio">29.7x</span>
+                    </div>
+                    
+                    <div class="compression-panel compressed">
+                        <div class="panel-header">
+                            <h3>Compressed (AAAK Dialect)</h3>
+                            <span class="token-badge">42 tokens</span>
+                        </div>
+                        <div class="panel-content compressed-text">
+                            <code>auth.disc → OAuth2+JWT, Redis sess, rate-lim, 2FA fut. impl.plan prov.</code>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="compression-stats">
+                    <div class="stat-box">
+                        <h4>Compression Ratio</h4>
+                        <div class="big-number">29.7<span class="unit">x</span></div>
+                        <p>Token reduction</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Original Size</h4>
+                        <div class="big-number">1,247<span class="unit">tokens</span></div>
+                        <p>Full memory text</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Compressed Size</h4>
+                        <div class="big-number">42<span class="unit">tokens</span></div>
+                        <p>AAAK dialect</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Savings</h4>
+                        <div class="big-number">96.6<span class="unit">%</span></div>
+                        <p>Storage reduction</p>
+                    </div>
+                </div>
+                
+                <div class="dialect-explanation">
+                    <h3>AAAK Dialect Reference</h3>
+                    <div class="dialect-table">
+                        <div class="dialect-row">
+                            <span class="dialect-original">authentication</span>
+                            <span class="dialect-arrow">→</span>
+                            <span class="dialect-compressed">auth</span>
+                        </div>
+                        <div class="dialect-row">
+                            <span class="dialect-original">discussion</span>
+                            <span class="dialect-arrow">→</span>
+                            <span class="dialect-compressed">disc</span>
+                        </div>
+                        <div class="dialect-row">
+                            <span class="dialect-original">implementation</span>
+                            <span class="dialect-arrow">→</span>
+                            <span class="dialect-compressed">impl</span>
+                        </div>
+                        <div class="dialect-row">
+                            <span class="dialect-original">future</span>
+                            <span class="dialect-arrow">→</span>
+                            <span class="dialect-compressed">fut</span>
+                        </div>
+                        <div class="dialect-row">
+                            <span class="dialect-original">provided</span>
+                            <span class="dialect-arrow">→</span>
+                            <span class="dialect-compressed">prov</span>
+                        </div>
+                        <div class="dialect-row">
+                            <span class="dialect-original">session</span>
+                            <span class="dialect-arrow">→</span>
+                            <span class="dialect-compressed">sess</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Wake-up -->
+            <section id="wakeup" class="content-section">
+                <div class="section-header">
+                    <h1>Wake-up</h1>
+                    <p class="subtitle">L0 + L1 Context Initialization</p>
+                </div>
+                
+                <div class="wakeup-container">
+                    <div class="wakeup-header">
+                        <div class="wakeup-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z"/>
+                                <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21"/>
+                            </svg>
+                        </div>
+                        <h2>Session Initialization</h2>
+                        <p>Load core identity and essential context for a fresh session</p>
+                    </div>
+                    
+                    <div class="wakeup-content">
+                        <div class="wakeup-section l0-section">
+                            <div class="section-title">
+                                <span class="layer-badge small">L0</span>
+                                <h3>Identity Layer (~100 tokens)</h3>
+                            </div>
+                            <div class="wakeup-text">
+                                <pre>{
+  "identity": {
+    "name": "AI Assistant",
+    "role": "Full-stack development partner",
+    "capabilities": ["code_review", "architecture", "debugging", "documentation"]
+  },
+  "context": {
+    "active_project": "Project Alpha",
+    "tech_stack": ["Python", "React", "PostgreSQL", "Redis"],
+    "team_size": 5
+  },
+  "preferences": {
+    "coding_style": "Clean Code",
+    "testing": "TDD preferred",
+    "documentation": "Comprehensive"
+  }
+}</pre>
+                            </div>
+                        </div>
+                        
+                        <div class="wakeup-section l1-section">
+                            <div class="section-title">
+                                <span class="layer-badge small">L1</span>
+                                <h3>Core Stories (~650 tokens)</h3>
+                            </div>
+                            <div class="stories-list">
+                                <div class="story-item">
+                                    <div class="story-icon">📝</div>
+                                    <div class="story-content">
+                                        <h4>Recent Project Progress</h4>
+                                        <p>Completed authentication module with OAuth2 + JWT. Now working on API rate limiting. Next sprint: 2FA implementation.</p>
+                                    </div>
+                                </div>
+                                <div class="story-item">
+                                    <div class="story-icon">👥</div>
+                                    <div class="story-content">
+                                        <h4>Team Context</h4>
+                                        <p>Working with Alice Chen (PM), Bob Wang (Backend), Carol Liu (Frontend), David Zhang (DevOps). Weekly standups on Mondays.</p>
+                                    </div>
+                                </div>
+                                <div class="story-item">
+                                    <div class="story-icon">🎯</div>
+                                    <div class="story-content">
+                                        <h4>Current Goals</h4>
+                                        <p>Launch v2.0 by end of Q1. Focus areas: performance optimization, security hardening, and comprehensive test coverage.</p>
+                                    </div>
+                                </div>
+                                <div class="story-item">
+                                    <div class="story-icon">⚡</div>
+                                    <div class="story-content">
+                                        <h4>User Preferences</h4>
+                                        <p>Prefers dark mode, concise responses, code examples with explanations. Avoids verbose documentation unless specifically requested.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="wakeup-actions">
+                        <button class="btn-primary" id="wakeup-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            Initialize Session
+                        </button>
+                        <button class="btn-secondary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 4V6C23 6 19 8 19 12C19 16 23 18 23 18V20"/>
+                                <path d="M1 4V6C1 6 5 8 5 12C5 16 1 18 1 18V20"/>
+                                <path d="M1 4H23"/>
+                                <path d="M1 20H23"/>
+                            </svg>
+                            Customize Context
+                        </button>
+                    </div>
+                    
+                    <div class="wakeup-stats">
+                        <div class="wakeup-stat">
+                            <span class="stat-label">Total Tokens</span>
+                            <span class="stat-value">~750</span>
+                        </div>
+                        <div class="wakeup-stat">
+                            <span class="stat-label">Load Time</span>
+                            <span class="stat-value">&lt;50ms</span>
+                        </div>
+                        <div class="wakeup-stat">
+                            <span class="stat-label">Memory Efficiency</span>
+                            <span class="stat-value">99.95%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
